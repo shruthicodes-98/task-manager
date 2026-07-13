@@ -29,6 +29,7 @@ public class TaskService {
         Task task=new Task();
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
+        task.setCategory(request.getCategory());
         task.setCompleted(
                 request.getCompleted() != null
                         ? request.getCompleted()
@@ -43,6 +44,7 @@ public class TaskService {
         response.setDescription(savedTask.getDescription());
         response.setCompleted(savedTask.getCompleted());
         response.setCreatedAt(savedTask.getCreatedAt());
+        response.setCategory(savedTask.getCategory());
 
         logger.info("Task created successfully with id {}", response.getId());
         return response;
@@ -91,4 +93,11 @@ public class TaskService {
 
         logger.info("Task deleted successfully with id {}", id);
     }
+
+    public Task completeTask(Long id){
+        Task completeTask = getTaskById(id);
+        completeTask.setCompleted(true);
+        return repository.save(completeTask);
+    }
+
 }

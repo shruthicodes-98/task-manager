@@ -9,17 +9,19 @@ public class TaskResponse {
         private String description;
         private Boolean completed;
         private LocalDateTime createdAt;
+        private String category;
 
         public TaskResponse() {
         }
 
         public TaskResponse(Long id, String title, String description,
-                            Boolean completed, LocalDateTime createdAt) {
+                            Boolean completed, LocalDateTime createdAt, String category) {
             this.id = id;
             this.title = title;
             this.description = description;
             this.completed = completed;
             this.createdAt = createdAt;
+            this.category = category;
         }
 
         public Long getId() {
@@ -61,4 +63,12 @@ public class TaskResponse {
         public void setCreatedAt(LocalDateTime createdAt) {
             this.createdAt = createdAt;
         }
+
+    public String getCategory() {
+        return category;
     }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+}
