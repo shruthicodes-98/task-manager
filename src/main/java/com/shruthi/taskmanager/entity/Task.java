@@ -26,6 +26,16 @@ public class Task {
 
     private LocalDateTime createdAt;
 
+    private String category;
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public Task() {
     }
 
